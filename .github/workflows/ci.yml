@@ -31,3 +31,15 @@ jobs:
 
       - name: Run unit tests
         run: dotnet test --no-build --configuration Release --verbosity normal
+
+  docker-pack-n-push:
+    needs: build-n-test
+    uses: ./.github/workflows/docker-build-push.yml
+    with:
+      repository: 'bohdanhubin/ci-cd-web-service'
+      tag: ${{ github.run_number }}
+      dockerfile: './Dockerfile'
+      context: '.'
+    secrets:
+      DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+      DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
