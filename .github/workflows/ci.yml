@@ -36,7 +36,7 @@ jobs:
     needs: build-n-test
     uses: ./.github/workflows/docker-build-push.yml
     with:
-      repository: 'bohdanhubin/ci-cd-web-service'
+      repository: 'bogdangubin/ci-cd-web-service'
       tag: ${{ github.run_number }}
       dockerfile: './Dockerfile'
       context: '.'
