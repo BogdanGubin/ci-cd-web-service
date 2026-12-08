@@ -8,7 +8,6 @@ namespace WebApplication1.Service
         private Dictionary<int, User> USER = new();
         private int Count = 0;
 
-
         public Task<Dictionary<int, User>> GetUsers()
         {
             return Task.FromResult(USER);
